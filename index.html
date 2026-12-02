@@ -43,16 +43,26 @@
     function getBmiCategory(bmi) {
       if (bmi < 18.5) return "Underweight";
       if (bmi < 25) return "Normal weight";
-      if (bmi < 30) return "Fat Fuck";
-      return "Holy Caseoh";
+      if (bmi < 30) return "Overweight";
+      return "Obese";
     }
 
     function calculateBMI() {
-      const weight = parseFloat(document.getElementById("weight").value);
-      const height = parseFloat(document.getElementById("height").value);
+      const weightInput = document.getElementById("weight").value.trim();
+      const heightInput = document.getElementById("height").value.trim();
       const resultEl = document.getElementById("result");
 
-      if (Number.isNaN(weight) || weight <= 0 || Number.isNaN(height) || height <= 0) {
+      const weight = Number(weightInput);
+      const height = Number(heightInput);
+
+      if (
+        weightInput === "" ||
+        heightInput === "" ||
+        !Number.isFinite(weight) ||
+        !Number.isFinite(height) ||
+        weight <= 0 ||
+        height <= 0
+      ) {
         resultEl.textContent = "Please enter valid positive numbers for weight and height.";
         return;
       }
