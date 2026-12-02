@@ -1,115 +1,127 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>BMI Calculator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMI Calculator &amp; Table Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    label {
+      display: inline-block;
+      min-width: 110px;
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      padding: 0.35rem 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    button {
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    td {
+      border: 1px solid #333;
+      width: 60px;
+      height: 40px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
+  <section aria-labelledby="bmi-heading">
+    <h2 id="bmi-heading">BMI Calculator</h2>
+    <div>
+      <label for="weight">Weight (kg):</label>
+      <input type="number" id="weight" step="0.1" min="0.1" />
+    </div>
+    <div>
+      <label for="height">Height (m):</label>
+      <input type="number" id="height" step="0.01" min="0.01" />
+    </div>
+    <button type="button" onclick="calculateBMI()">Calculate BMI</button>
+    <p id="result" role="status" aria-live="polite"></p>
+  </section>
 
-    <h2>BMI Calculator</h2>
-
-    <label>Weight (kg):</label>
-    <input type="number" id="weight" step="0.1"><br><br>
-
-    <label>Height (m):</label>
-    <input type="number" id="height" step="0.01"><br><br>
-
-    <button onclick="calculateBMI()">Calculate How fat you are</button>
-
-    <p id="result"></p>
-
-    <script>
-        function calculateBMI() {
-            let weight = parseFloat(document.getElementById("weight").value);
-            let height = parseFloat(document.getElementById("height").value);
-
-            if (!weight || !height || height <= 0) {
-                document.getElementById("result").textContent =
-                    "Please enter valid values.";
-                return;
-            }
-
-            let bmi = weight / (height * height);
-
-            document.getElementById("result").textContent =
-                "Your BMI is " + bmi.toFixed(2);
-            if (bmi < 18.5) {
-                document.getElementById("result").textContent += " (Underweight)";
-            } else if (bmi < 25) {
-                document.getElementById("result").textContent += " (Normal weight)";
-            } else if (bmi < 30) {
-                document.getElementById("result").textContent += " (Fat Fuck)";
-            } else {
-                document.getElementById("result").textContent += " (Holy Caseoh)";
-                alert("Holy Caseoh")
-            }
-        }
-    </script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Table Generator</title>
-    <style>
-        table {
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        td {
-            border: 1px solid black;
-            width: 60px;
-            height: 40px;
-            text-align: center;
-        }
-    </style>
-</head>
-<body>
-
-    <h2>Table Generator</h2>
-
-    <label>Rows:</label>
-    <input type="number" id="rows" min="1">
-
-    <label>Columns:</label>
-    <input type="number" id="cols" min="1">
-
-    <button onclick="generateTable()">Create Table</button>
-
+  <section aria-labelledby="table-heading">
+    <h2 id="table-heading">Table Generator</h2>
+    <div>
+      <label for="rows">Rows:</label>
+      <input type="number" id="rows" min="1" />
+    </div>
+    <div>
+      <label for="cols">Columns:</label>
+      <input type="number" id="cols" min="1" />
+    </div>
+    <button type="button" onclick="generateTable()">Create Table</button>
     <div id="tableContainer"></div>
+  </section>
 
-    <script>
-        function generateTable() {
-            const rows = parseInt(document.getElementById("rows").value);
-            const cols = parseInt(document.getElementById("cols").value);
+  <script>
+    function getBmiCategory(bmi) {
+      if (bmi < 18.5) return "Underweight";
+      if (bmi < 25) return "Normal weight";
+      if (bmi < 30) return "Fat Fuck";
+      return "Holy Caseoh";
+    }
 
-            if (!rows || !cols || rows < 1 || cols < 1) {
-                alert("Please enter valid row and column values.");
-                return;
-            }
+    function calculateBMI() {
+      const weight = parseFloat(document.getElementById("weight").value);
+      const height = parseFloat(document.getElementById("height").value);
+      const resultEl = document.getElementById("result");
 
-            let table = "<table>";
+      if (Number.isNaN(weight) || weight <= 0 || Number.isNaN(height) || height <= 0) {
+        resultEl.textContent = "Please enter valid positive numbers for weight and height.";
+        return;
+      }
 
-            for (let i = 0; i < rows; i++) {
-                table += "<tr>";
+      const bmi = weight / (height * height);
+      const category = getBmiCategory(bmi);
+      resultEl.textContent = `Your BMI is ${bmi.toFixed(2)} (${category})`;
+    }
 
-                for (let j = 0; j < cols; j++) {
-                    table += `<td>${i + 1},${j + 1}</td>`;
-                }
+    function generateTable() {
+      const rows = parseInt(document.getElementById("rows").value, 10);
+      const cols = parseInt(document.getElementById("cols").value, 10);
+      const container = document.getElementById("tableContainer");
 
-                table += "</tr>";
-            }
+      if (Number.isNaN(rows) || Number.isNaN(cols) || rows < 1 || cols < 1) {
+        container.textContent = "Please enter valid row and column values (at least 1).";
+        return;
+      }
 
-            table += "</table>";
-
-            document.getElementById("tableContainer").innerHTML = table;
+      const table = document.createElement("table");
+      for (let r = 0; r < rows; r++) {
+        const tr = document.createElement("tr");
+        for (let c = 0; c < cols; c++) {
+          const td = document.createElement("td");
+          td.textContent = `${r + 1},${c + 1}`;
+          tr.appendChild(td);
         }
-    </script>
+        table.appendChild(tr);
+      }
 
+      container.replaceChildren(table);
+    }
+  </script>
 </body>
 </html>
-
 
