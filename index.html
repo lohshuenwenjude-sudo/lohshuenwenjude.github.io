@@ -4,392 +4,370 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>10-Day Course Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #121826;
-      --surface-alt: #182133;
-      --text: #e6edf7;
-      --muted: #8b9bb4;
-      --accent: #38bdf8;
-      --accent-warn: #f59e0b;
-      --border: #253047;
+    /* Reset any corner rounding across all elements for a strict 0px architectural look */
+    *,
+    *::before,
+    *::after {
+      border-radius: 0 !important;
+      box-sizing: border-box;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0;
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0;
+      background-color: #ffffff;
+      color: #111827;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 2.75rem 0;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--surface-alt);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.3rem 0.7rem;
-      margin-bottom: 0.85rem;
-    }
-
-    h1 {
-      font-size: clamp(1.85rem, 4vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.6rem;
-    }
-
-    .subtitle {
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    main {
-      padding: 2.5rem 0 4rem;
-    }
-
-    /* Day Cohort Sections (Side-Scroll) */
-    .cohort-section {
-      margin-bottom: 3.25rem;
-    }
-
-    .section-header {
+    /* Horizontal side-scrolling row styling for Days 1-5 and Days 6-10 */
+    .scroll-row {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.65rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.35rem;
-      font-weight: 650;
-      letter-spacing: -0.01em;
-    }
-
-    .scroll-hint {
-      font-size: 0.82rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 600;
-    }
-
-    .horizontal-scroll {
-      display: flex;
-      gap: 1.15rem;
+      flex-direction: row;
+      gap: 1.25rem;
       overflow-x: auto;
+      overflow-y: hidden;
       scroll-snap-type: x proximity;
       padding-bottom: 1rem;
       scrollbar-width: thin;
-      scrollbar-color: var(--accent) var(--surface);
+      scrollbar-color: #9ca3af #f1f3f5;
     }
 
-    .horizontal-scroll::-webkit-scrollbar {
+    .scroll-row::-webkit-scrollbar {
       height: 8px;
     }
 
-    .horizontal-scroll::-webkit-scrollbar-track {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .scroll-row::-webkit-scrollbar-track {
+      background: #f1f3f5;
+      border-top: 1px solid #e5e7eb;
     }
 
-    .horizontal-scroll::-webkit-scrollbar-thumb {
-      background: var(--accent);
+    .scroll-row::-webkit-scrollbar-thumb {
+      background: #9ca3af;
     }
 
+    .scroll-row::-webkit-scrollbar-thumb:hover {
+      background: #6b7280;
+    }
+
+    /* Fixed-width cards inside horizontal scroll tracks so side-scrolling is clear on all viewports */
     .day-card {
-      flex: 0 0 310px;
+      flex: 0 0 290px;
       scroll-snap-align: start;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
       display: flex;
       flex-direction: column;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .photo-placeholder {
-      height: 170px;
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
+    @media (min-width: 640px) {
+      .day-card {
+        flex: 0 0 320px;
+      }
+    }
+
+    .day-card:hover {
+      border-color: #6b7280;
+      background-color: #f8f9fa;
+    }
+
+    .photo-box {
+      width: 100%;
+      height: 175px;
+      background-color: #f1f3f5;
+      border-bottom: 1px solid #e5e7eb;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
       padding: 1rem;
       text-align: center;
+      color: #6b7280;
+      font-size: 0.875rem;
+      font-weight: 500;
     }
 
-    .photo-placeholder img {
+    .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-
-    .card-body {
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .day-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .card-body h3 {
-      font-size: 1.1rem;
-      line-height: 1.35;
-    }
-
-    .card-body p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Challenges Section */
-    .challenges-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.75rem;
-    }
-
-    .challenges-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.65rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .challenges-header h2 {
-      font-size: 1.35rem;
-      color: var(--accent-warn);
-    }
-
-    .challenges-header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 0.25rem;
-    }
-
-    .challenges-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-
-    .challenge-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent-warn);
-      padding: 1rem 1.15rem;
-    }
-
-    .challenge-item h3 {
-      font-size: 1rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .challenge-item p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 1.75rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
   </style>
 </head>
-<body>
-  <header>
-    <div class="container">
-      <span class="badge">Dark Theme // 10-Day Log</span>
-      <h1>10-Day Course Showcase</h1>
-      <p class="subtitle">
-        [Placeholder: Course overview, core topics covered across Days 1–10, and general summary.]
+<body class="bg-white text-[#111827] antialiased">
+  <!-- Course Overview Header -->
+  <header id="top" class="bg-[#f8f9fa] border-b border-[#e5e7eb]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+ 
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#111827] mb-3">
+        SUTD ISTD COURSE
+      </h1>
+ 
       </p>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Days 1-5 Side-Scroll -->
-    <section class="cohort-section" aria-label="Days 1 to 5">
-      <div class="section-header">
-        <h2>Days 1–5</h2>
-        <span class="scroll-hint">Scroll horizontally &rarr;</span>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    <!-- Section 1: Days 1-5 Side-Scrolling Row -->
+    <section id="days-1-5" aria-labelledby="heading-days-1-5" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-3 border-b border-[#e5e7eb]">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#6b7280]">Part I • Just 2 people</p>
+          <h2 id="heading-days-1-5" class="text-xl sm:text-2xl font-bold tracking-tight text-[#111827]">
+            Days 1–5
+          </h2>
+        </div>
+
+        </p>
       </div>
 
-      <div class="horizontal-scroll">
+      <div class="scroll-row" role="region" aria-label="Days 1 to 5 horizontal cards">
+        <!-- Day 1 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 1]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 01</span>
-            <h3>[Day 1 Topic Placeholder]</h3>
-            <p>[Day 1 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>We dont have Photos Day 1</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+         
+              </span>
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                  Python and Physical AI
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Mostly relearning the basics of python which I forgot and also got to learn recursion in a litlte more detail. Teammate also taught me how to properly use VSCode. Afternoon was looking at the AI robots and navigation systems. 
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Basics Aquired + basic overview of A* algorithm
+            </div>
           </div>
         </article>
 
+        <!-- Day 2 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 2]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 02</span>
-            <h3>[Day 2 Topic Placeholder]</h3>
-            <p>[Day 2 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>We did not take photos into consideration</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+            
+              </span>
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                Guiding with AI 
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Spent a good half the day trying to figure out what was wrong with the AI code and trying to get codex to work. Afternoon was faster as the program was working. 
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              More knowledge on how to navigate VSCode
+            </div>
           </div>
         </article>
 
+        <!-- Day 3 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 3]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 03</span>
-            <h3>[Day 3 Topic Placeholder]</h3>
-            <p>[Day 3 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>First Website : This website was originally just a bmi calculator</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+           
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                  
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Managed to buy an internet adress this potatocheesemaster.guru and linked it to github to get it online. Main problem was the https verification that took quite some time and i only got it recently. Im not sure what Timothy did since he's not here today
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Basic github navigation and uses + new website for things (Just one yr tho)
+            </div>
           </div>
         </article>
 
+        <!-- Day 4 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 4]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 04</span>
-            <h3>[Day 4 Topic Placeholder]</h3>
-            <p>[Day 4 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>Rasberry Pi workshop</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+             
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                    Rasperrrrryy pi
+                </h3>
+              <p class="text-sm text-[#6b7280]">
+                Settling the hookup to the rasberry pi and trying to code it from the PC was interesting.The code was thankfully quite simple but the raspebbry pi Ziqi (Who idt is here) and I used didnt work, the screen didnt turn on. Then the second one we used refused to respond to motion.
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Rasberry Pi basics
+            </div>
           </div>
         </article>
 
+        <!-- Day 5 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 5]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 05</span>
-            <h3>[Day 5 Topic Placeholder]</h3>
-            <p>[Day 5 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>Robotics and AI + competitive programming workshop</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+             
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                Yay
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Team : Just me and Timothy (Who isnt here today).Morning was the competitive programming workshop where we learnt about time complexity basics in programming and the binary search alrogithm (Which i still suck at), which is often built using a while loop.
+                Afternoon was AI robotics workshop where we managed to pick up a mouse using the robot. Very fun waiting for the AI to train and manually labelling 60+ photos
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Programming knowledge (Some) + Robot is made in china
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Days 6-10 Side-Scroll -->
-    <section class="cohort-section" aria-label="Days 6 to 10">
-      <div class="section-header">
-        <h2>Days 6–10</h2>
-        <span class="scroll-hint">Scroll horizontally &rarr;</span>
+    <!-- Section 2: Days 6-10 Side-Scrolling Row -->
+    <section id="days-6-10" aria-labelledby="heading-days-6-10" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-3 border-b border-[#e5e7eb]">
+        <div>
+         
+          <h2 id="heading-days-6-10" class="text-xl sm:text-2xl font-bold tracking-tight text-[#111827]">
+            Days 6–10
+          </h2>
+        </div>
+        
       </div>
 
-      <div class="horizontal-scroll">
+      <div class="scroll-row" role="region" aria-label="Days 6 to 10 horizontal cards">
+        <!-- Day 6 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 6]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 06</span>
-            <h3>[Day 6 Topic Placeholder]</h3>
-            <p>[Day 6 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>Didnt come, dont know</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+         
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                NIL
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Already did the workshop on friday.
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Sleep
+            </div>
           </div>
         </article>
 
+        <!-- Day 7 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 7]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 07</span>
-            <h3>[Day 7 Topic Placeholder]</h3>
-            <p>[Day 7 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>Workshop Thymio</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+            
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+               Navigation
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Programming a thymio robot that would be able to navigate a maze eventually. Had quite a bit of problems even connecting to the robot as my computer is USB-c and the robot is USB type A or type 3.0 (I cant tell). After connection progress was quite smooth. Robot was able to detect and turn when facing an obstacle or follow a line effectively
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Thymio robot
+            </div>
           </div>
         </article>
 
+        <!-- Day 8 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 8]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 08</span>
-            <h3>[Day 8 Topic Placeholder]</h3>
-            <p>[Day 8 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>Competitive programing challenge</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+         
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                Nothing much to say
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                I forgot all my competitive programming skills at the start of the year after PERSE. I also had a whole lot of trouble using the macbook (Honestly pretty bad) file system to even upload by code to DOMjudge. 
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              ...
+            </div>
           </div>
         </article>
 
+        <!-- Day 9 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 9]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 09</span>
-            <h3>[Day 9 Topic Placeholder]</h3>
-            <p>[Day 9 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>Challenge day</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+             
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                Robotics AI challenge
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Main task was simple, try and pick up an earphone with the robot. After 3 hours of attempts, coding and debugging. it was unssueccessful because the earpiece was far too similar to an eraser and the robot couldnt properly recognise or categorise it. The reflective surface also caused some problems as the machine didnt see it as an earpiece
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Maybe not so ambitious in the future
+            </div>
           </div>
         </article>
 
+        <!-- Day 10 -->
         <article class="day-card">
-          <div class="photo-placeholder">[Photo Placeholder — Day 10]</div>
-          <div class="card-body">
-            <span class="day-tag">Day 10</span>
-            <h3>[Day 10 Topic Placeholder]</h3>
-            <p>[Day 10 description placeholder: Key concepts, exercises, or takeaways.]</p>
+          <div class="photo-box">
+            <span>Today</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+           
+              <h3 class="text-base sm:text-lg font-semibold text-[#111827]">
+                Thie presentation
+              </h3>
+              <p class="text-sm text-[#6b7280]">
+                Timothy abandoned me
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#e5e7eb] text-xs font-medium text-[#6b7280]">
+              Lets see how this goes
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Challenges Section -->
-    <section class="challenges-section" aria-label="Challenges">
-      <div class="challenges-header">
-        <h2>Challenges</h2>
-        <p>[Placeholder: Overview of hurdles faced during the course and how they were tackled.]</p>
-      </div>
-
-      <div class="challenges-grid">
-        <div class="challenge-item">
-          <h3>[Challenge 1 Title Placeholder]</h3>
-          <p>[Placeholder: Describe the obstacle, which day(s) it happened, and how you worked through it.]</p>
-        </div>
-
-        <div class="challenge-item">
-          <h3>[Challenge 2 Title Placeholder]</h3>
-          <p>[Placeholder: Describe the obstacle, which day(s) it happened, and how you worked through it.]</p>
-        </div>
-
-        <div class="challenge-item">
-          <h3>[Challenge 3 Title Placeholder]</h3>
-          <p>[Placeholder: Describe the obstacle, which day(s) it happened, and how you worked through it.]</p>
-        </div>
-      </div>
-    </section>
+     
   </main>
 
-  <footer>
-    <div class="container">
-      <p>[Footer Placeholder — Name / Course / Year]</p>
+  <!-- Footer -->
+  <footer class="bg-[#f8f9fa] border-t border-[#e5e7eb]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-[#6b7280]">
+      <p>Jude and Timothy</p>
+ 
     </div>
   </footer>
 </body>
